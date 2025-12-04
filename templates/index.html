@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>음식 숏폼 대본 생성기</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🍜 음식 숏폼 대본 생성기</h1>
+            <p class="subtitle">AI가 팩트체크하고 현지인 말투로 작성하는 3개 언어 대본</p>
+        </header>
+
+        <div class="input-section">
+            <div class="input-wrapper">
+                <input
+                    type="text"
+                    id="keyword-input"
+                    placeholder="음식 키워드 입력 (예: 깜찍이소다, 짜파게티, 초코파이)"
+                    autocomplete="off"
+                />
+                <button id="generate-btn" onclick="generateScript()">
+                    <span class="btn-text">대본 생성</span>
+                    <span class="btn-loading" style="display: none;">생성 중...</span>
+                </button>
+            </div>
+            <p class="hint">💡 음식이나 음료 이름을 입력하면 자동으로 조사해서 대본을 작성합니다</p>
+        </div>
+
+        <div id="loading" class="loading" style="display: none;">
+            <div class="spinner"></div>
+            <p>정보 검색 및 대본 생성 중... (1-2분 소요)</p>
+        </div>
+
+        <div id="error" class="error" style="display: none;"></div>
+
+        <div id="results" class="results" style="display: none;">
+            <div class="research-section">
+                <h2>📚 조사 자료 (팩트체크 완료)</h2>
+                <div class="research-content" id="research-content"></div>
+            </div>
+
+            <div class="scripts-section">
+                <h2>📝 생성된 대본</h2>
+
+                <div class="script-card">
+                    <div class="script-header">
+                        <h3>🇰🇷 한국어 대본</h3>
+                        <button class="copy-btn" onclick="copyScript('korean')">복사</button>
+                    </div>
+                    <div class="script-content" id="korean-script"></div>
+                    <div class="char-count" id="korean-count"></div>
+                </div>
+
+                <div class="script-card">
+                    <div class="script-header">
+                        <h3>🇯🇵 일본어 대본</h3>
+                        <button class="copy-btn" onclick="copyScript('japanese')">コピー</button>
+                    </div>
+                    <div class="script-content" id="japanese-script"></div>
+                    <div class="char-count" id="japanese-count"></div>
+                </div>
+
+                <div class="script-card">
+                    <div class="script-header">
+                        <h3>🇺🇸 영어 대본</h3>
+                        <button class="copy-btn" onclick="copyScript('english')">Copy</button>
+                    </div>
+                    <div class="script-content" id="english-script"></div>
+                    <div class="char-count" id="english-count"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Powered by Claude API • 현지인 말투로 자연스럽게</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
